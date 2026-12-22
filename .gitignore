@@ -1,0 +1,22 @@
+# only the project's own files; the game, anything made from it, and built files never go in
+/*
+!/.gitignore
+!/README.md
+!/build.sh
+!/patches.py
+!/replace.txt
+!/seaman.rc
+!/seaman.manifest
+!/docs/
+!/icon/
+/icon/*
+!/icon/seaman.ico
+!/installer/
+/installer/Output/
+!/names/
+!/sh4/
+!/src/
+/src/patched.c
+!/tools/
+__pycache__/
+*.bak*
