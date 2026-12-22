@@ -5,7 +5,7 @@
 ; Silent install: Seaman-PC-Native-Setup.exe /VERYSILENT /GAMECOPY="C:\path\Seaman (USA).gdi"
 
 #define AppName "Seaman - PC native"
-#define AppVersion "1.0"
+#define AppVersion "1.1"
 
 [Setup]
 AppId={{5BBDF300-BE4A-4689-B5C0-DDDD205DC85D}

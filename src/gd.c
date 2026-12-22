@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include "hle.h"
 
+void words_patch(uint32_t lba, uint8_t* sec);     /* words.c */
+
 typedef struct { int num; uint32_t lba; int type; int ssize; FILE* f; uint32_t count; } track_t;
 static track_t tracks[8];
 static int ntracks;
@@ -47,6 +49,7 @@ int gd_read_sectors(uint32_t fad, uint32_t count, uint8_t* out, int raw2352) {
         if (raw2352) memcpy(out + i * 2352, buf, 2352);
         else if (t->ssize == 2352) memcpy(out + i * 2048, buf + (buf[15] == 2 ? 24 : 16), 2048);
         else memcpy(out + i * 2048, buf, 2048);
+        if (!raw2352) words_patch(lba, out + i * 2048);
     }
     return 0;
 }
